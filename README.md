@@ -1,4 +1,4 @@
-# 记忆宫殿
+# 记忆宫殿（本人无任何代码能力，全程由本人自然语言指导，DeepSeek实现）
 
 <p align="center">
   <img src="media/wizard.png" width="620" alt="安装向导">
