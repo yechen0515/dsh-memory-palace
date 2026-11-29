@@ -8,6 +8,10 @@ import tempfile
 import time
 from pathlib import Path
 
+import pytest
+
+pytest.importorskip("numpy", reason="关系聚类测试需要 numpy（可选依赖，没装就跳过）")
+
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
 

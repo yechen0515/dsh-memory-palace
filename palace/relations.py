@@ -121,7 +121,12 @@ def build_relations(threshold: float = 0.82, apply: bool = False) -> dict:
     for i in ids:
         by_person.setdefault(meta[i]["person"], []).append(i)
 
-    import numpy as np
+    try:
+        import numpy as np
+    except ImportError as e:  # 可选依赖，别甩一个裸 ModuleNotFoundError 给用户
+        raise RuntimeError(
+            "关系聚类需要 numpy：pip install numpy（或 pip install -e '.[semantic]'）"
+        ) from e
 
     relations = []
     for person, group in by_person.items():

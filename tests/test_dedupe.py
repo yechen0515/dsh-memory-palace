@@ -8,7 +8,9 @@ import tempfile
 import time
 from pathlib import Path
 
-import numpy as np
+import pytest
+
+np = pytest.importorskip("numpy", reason="向量聚类测试需要 numpy（可选依赖，没装就跳过）")
 
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE))
