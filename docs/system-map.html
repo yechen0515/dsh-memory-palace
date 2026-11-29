@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>记忆宫殿 · 系统全图</title>
+<style>
+  :root{
+    --bg:#05080f; --txt:#eef2f8; --dim:#94a3b8; --faint:#5b6b82;
+    --cyan:#22d3ee; --emerald:#34d399; --violet:#a78bfa; --amber:#fbbf24;
+    --line:rgba(148,163,184,.15);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{color:var(--txt);font-family:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 420px at 10% -6%, rgba(34,211,238,.10), transparent 60%),
+      radial-gradient(800px 420px at 90% 0%, rgba(52,211,153,.08), transparent 58%),
+      radial-gradient(700px 400px at 50% 104%, rgba(167,139,250,.08), transparent 62%),
+      var(--bg);}
+  .wrap{width:1540px;margin:0 auto;padding:36px 40px 32px}
+
+  .eyebrow{font:600 10.5px/1 Consolas,monospace;color:var(--cyan);letter-spacing:3.2px;display:flex;align-items:center;gap:10px}
+  .eyebrow::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(34,211,238,.5),transparent)}
+  h1{margin:13px 0 0;font-size:38px;font-weight:800;letter-spacing:.4px}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#67e8f9,#a78bfa 58%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin-top:9px;font-size:14px;color:#cbd5e1}
+  .lead b{color:#eef2f8}
+  .chips{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:10.5px;color:var(--dim);
+        font-family:Consolas,monospace;background:rgba(15,23,42,.5)}
+  .chip b{color:#e2e8f0}
+
+  .card{margin-top:20px;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(11,18,32,.86),rgba(6,10,18,.86));
+    box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.04)}
+  svg{display:block;width:100%;height:auto}
+
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .n{border:1px solid var(--line);border-radius:14px;padding:13px 18px;
+     background:linear-gradient(180deg,rgba(15,23,42,.62),rgba(9,14,26,.62))}
+  .n .v{font:700 24px/1 Consolas,monospace}
+  .n .l{margin-top:6px;font-size:11px;color:var(--faint);letter-spacing:1px}
+  .n .d{margin-top:3px;font-size:10.5px;color:#64748b}
+
+  .tech{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+        border-top:1px solid var(--line);padding-top:11px;font:10.5px/1.6 Consolas,monospace;color:#4b5a70}
+  .tech b{color:#7c8ba1;font-weight:600}
+  .tech .tag{border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:#64748b}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">System Map · v0.1.13</div>
+  <h1>记忆宫殿 <em>系统全图</em></h1>
+  <div class="lead">从一句话到一条可核对的记忆：<b>采集 → 加工 → 存储 → 检索</b>，每步都能单独重跑。</div>
+  <div class="chips">
+    <div class="chip">SQLite <b>26 表</b></div>
+    <div class="chip">schema <b>v11</b></div>
+    <div class="chip">42 模块 <b>9,913 行</b></div>
+    <div class="chip">迁移 <b>11</b></div>
+    <div class="chip">MCP <b>stdio 只读</b></div>
+  </div>
+
+  <div class="card">
+  <svg viewBox="0 0 1500 1010" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+        <circle cx="1" cy="1" r="1" fill="rgba(148,163,184,.10)"/>
+      </pattern>
+      <linearGradient id="pA" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(34,211,238,.13)"/><stop offset="1" stop-color="rgba(34,211,238,.02)"/>
+      </linearGradient>
+      <linearGradient id="pB" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(52,211,153,.13)"/><stop offset="1" stop-color="rgba(52,211,153,.02)"/>
+      </linearGradient>
+      <linearGradient id="pC" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="rgba(251,191,36,.13)"/><stop offset="1" stop-color="rgba(251,191,36,.02)"/>
+      </linearGradient>
+      <marker id="ar" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#5b6b82"/></marker>
+      <marker id="arS" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0,0 L9,4.5 L0,9 z" fill="#7c8ba1"/></marker>
+    </defs>
+
+    <rect width="1500" height="1010" fill="url(#dots)"/>
+
+    <!-- ================= 列 1：采集 ================= -->
+    <rect x="26" y="26" width="466" height="960" rx="18" fill="url(#pA)" stroke="rgba(34,211,238,.30)"/>
+    <circle cx="62" cy="64" r="14" fill="rgba(34,211,238,.15)" stroke="rgba(34,211,238,.55)"/>
+    <text x="62" y="69" fill="#67e8f9" font-size="12" font-family="Consolas,monospace" text-anchor="middle">01</text>
+    <text x="86" y="70" fill="#eef2f8" font-size="17" font-weight="700">采集：一句话怎么进来</text>
+    <text x="60" y="98" fill="#5b6b82" font-size="10.5">不经过网络，直接落盘</text>
+
+    <!-- 流：插件 → 本子 → 收件箱 → 原料 -->
+    <g>
+      <rect x="52" y="118" width="414" height="76" rx="10" fill="#0a1220" stroke="rgba(34,211,238,.35)"/>
+      <text x="70" y="144" fill="#eef2f8" font-size="12.5" font-weight="600">DSH 采集插件</text>
+      <text x="70" y="163" fill="#7c8ba1" font-size="9" font-family="Consolas,monospace">collect/index.js · session/event</text>
+      <text x="70" y="180" fill="#5b6b82" font-size="9">每条消息一行 JSON，追加即返回</text>
+    </g>
+    <path d="M 259 194 V 208" stroke="#5b6b82" stroke-width="1.3" fill="none" marker-end="url(#ar)"/>
+    <g>
+      <rect x="52" y="212" width="414" height="64" rx="10" fill="#0a1220" stroke="rgba(251,146,60,.35)"/>
+      <text x="70" y="238" fill="#eef2f8" font-size="12.5" font-weight="600">collector-outbox/*.jsonl</text>
+      <text x="70" y="256" fill="#7c8ba1" font-size="9" font-family="Consolas,monospace">原子追加 + 3 次重试 · 断网也不丢</text>
+    </g>
+    <path d="M 259 276 V 290" stroke="#5b6b82" stroke-width="1.3" fill="none" marker-end="url(#ar)"/>
+    <g>
+      <rect x="52" y="294" width="414" height="64" rx="10" fill="#0a1220" stroke="rgba(34,211,238,.35)"/>
+      <text x="70" y="320" fill="#eef2f8" font-size="12.5" font-weight="600">palace inbox</text>
+      <text x="70" y="338" fill="#7c8ba1" font-size="9" font-family="Consolas,monospace">按字节偏移幂等：重跑不会重复</text>
+    </g>
+    <path d="M 259 358 V 372" stroke="#5b6b82" stroke-width="1.3" fill="none" marker-end="url(#ar)"/>
+    <g>
+      <rect x="52" y="376" width="414" height="72" rx="10" fill="#0a1220" stroke="rgba(34,211,238,.35)"/>
+      <text x="70" y="402" fill="#eef2f8" font-size="12.5" font-weight="600">data/raw/&lt;owner&gt;/*.md</text>
+      <text x="70" y="420" fill="#7c8ba1" font-size="9" font-family="Consolas,monospace">342 个文件 · 逐条追加</text>
+      <text x="70" y="437" fill="#5b6b82" font-size="9">pending / refined 两段，是加工的可回滚边界</text>
+    </g>
+
+    <!-- 哈希链 -->
+    <g>
+      <rect x="52" y="470" width="414" height="112" rx="12" fill="rgba(6,11,21,.55)" stroke="rgba(34,211,238,.25)"/>
+      <text x="70" y="496" fill="#67e8f9" font-size="11" font-weight="600">SHA-256 哈希链</text>
+      <g stroke="rgba(34,211,238,.5)" stroke-width="1.5" fill="none">
+        <rect x="70" y="512" width="86" height="30" rx="6"/>
+        <rect x="176" y="512" width="86" height="30" rx="6"/>
+        <rect x="282" y="512" width="86" height="30" rx="6"/>
+        <path d="M 156 527 H 176"/><path d="M 262 527 H 282"/>
+      </g>
+      <g fill="#67e8f9" font-size="8" font-family="Consolas,monospace" text-anchor="middle">
+        <text x="113" y="531">sha:a1f3</text><text x="219" y="531">sha:7c2e</text><text x="325" y="531">sha:9b41</text>
+      </g>
+      <text x="70" y="566" fill="#5b6b82" font-size="9">每条都带「上一条的哈希」：删一条、改一个字，整条链对不上</text>
+    </g>
+
+    <!-- 采集侧的技术注脚 -->
+    <g font-family="Consolas,monospace" font-size="9">
+      <text x="52" y="618" fill="#7c8ba1">$ palace append --session S --turn 3 --text "…"</text>
+      <text x="52" y="638" fill="#7c8ba1">$ palace verify          <tspan fill="#5b6b82"># 校验整条链</tspan></text>
+      <text x="52" y="658" fill="#7c8ba1">$ palace raw-list        <tspan fill="#5b6b82"># 342 files</tspan></text>
+    </g>
+
+    <g>
+      <rect x="52" y="686" width="414" height="120" rx="12" fill="rgba(34,211,238,.05)" stroke="rgba(34,211,238,.18)"/>
+      <text x="70" y="712" fill="#67e8f9" font-size="11" font-weight="600">为什么这一层不能省</text>
+      <text x="70" y="734" fill="#94a3b8" font-size="9.5">卡片是「加工后的说法」，可以错、可以改。</text>
+      <text x="70" y="752" fill="#94a3b8" font-size="9.5">原料是「当时到底说了什么」，只增不删。</text>
+      <text x="70" y="774" fill="#5b6b82" font-size="9">两张放一起，才叫「可核对」，否则只是 AI 自述。</text>
+      <text x="70" y="792" fill="#5b6b82" font-size="9">原文里没有的东西，卡片里也不许出现。</text>
+    </g>
+
+    <g>
+      <rect x="52" y="818" width="414" height="80" rx="12" fill="rgba(34,211,238,.05)" stroke="rgba(34,211,238,.18)"/>
+      <text x="70" y="842" fill="#67e8f9" font-size="11" font-weight="600">单机直写，多机才要中转</text>
+      <text x="70" y="862" fill="#94a3b8" font-size="9.5">默认：插件写本子 → Python 读本子，中间没有服务。</text>
+      <text x="70" y="880" fill="#5b6b82" font-size="9">多机共享一个库时，才把 direct 改成 false 并起 palace web。</text>
+    </g>
+
+    <!-- 列间箭头 -->
+    <path d="M 496 330 H 516" stroke="#5b6b82" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+    <path d="M 1024 330 H 1044" stroke="#5b6b82" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+
+    <!-- ================= 列 2：加工 ================= -->
+    <rect x="520" y="26" width="504" height="960" rx="18" fill="url(#pB)" stroke="rgba(52,211,153,.28)"/>
+    <circle cx="556" cy="64" r="14" fill="rgba(52,211,153,.15)" stroke="rgba(52,211,153,.55)"/>
+    <text x="556" y="69" fill="#6ee7b7" font-size="12" font-family="Consolas,monospace" text-anchor="middle">02</text>
+    <text x="580" y="70" fill="#eef2f8" font-size="17" font-weight="700">加工：原文怎么变成记忆</text>
+    <text x="554" y="98" fill="#5b6b82" font-size="10.5">palace daily 的固定顺序 · 每步都能单独重跑</text>
+
+    <!-- 十个步骤：编号 / 名称 / 命令 / 产物 -->
+    <g font-size="9">
+      <!-- 行模板：y = 116 + i*82 -->
+      <!-- 1 -->
+      <g>
+        <rect x="544" y="116" width="456" height="70" rx="9" fill="#0a1220" stroke="rgba(52,211,153,.28)"/>
+        <circle cx="566" cy="140" r="10" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.45)"/>
+        <text x="566" y="144" fill="#6ee7b7" font-size="8.5" font-family="Consolas,monospace" text-anchor="middle">1</text>
+        <text x="584" y="144" fill="#eef2f8" font-size="12" font-weight="600" font-family="Microsoft YaHei UI">切片 · 原料 → 情节</text>
+        <text x="584" y="162" fill="#7c8ba1" font-family="Consolas,monospace">palace slice</text>
+        <text x="986" y="162" fill="#6ee7b7" font-family="Consolas,monospace" text-anchor="end">2,984</text>
+        <text x="584" y="177" fill="#5b6b82">按话题切段，保留时间与轮次</text>
+      </g>
+      <!-- 2 -->
+      <g>
+        <rect x="544" y="194" width="456" height="70" rx="9" fill="#0a1220" stroke="rgba(52,211,153,.28)"/>
+        <circle cx="566" cy="218" r="10" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.45)"/>
+        <text x="566" y="222" fill="#6ee7b7" font-size="8.5" font-family="Consolas,monospace" text-anchor="middle">2</text>
+        <text x="584" y="222" fill="#eef2f8" font-size="12" font-weight="600" font-family="Microsoft YaHei UI">成卡 · 三道闸</text>
+        <text x="584" y="240" fill="#7c8ba1" font-family="Consolas,monospace">palace cards --apply</text>
+        <text x="986" y="240" fill="#6ee7b7" font-family="Consolas,monospace" text-anchor="end">5,288</text>
+        <text x="584" y="255" fill="#5b6b82">带 quote 原话 + raw_ref 出处，不是摘要</text>
+      </g>
+      <!-- 3 -->
+      <g>
+        <rect x="544" y="272" width="456" height="70" rx="9" fill="#0a1220" stroke="rgba(52,211,153,.28)"/>
+        <circle cx="566" cy="296" r="10" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.45)"/>
+        <text x="566" y="300" fill="#6ee7b7" font-size="8.5" font-family="Consolas,monospace" text-anchor="middle">3</text>
+        <text x="584" y="300" fill="#eef2f8" font-size="12" font-weight="600" font-family="Microsoft YaHei UI">提炼观察</text>
+        <text x="584" y="318" fill="#7c8ba1" font-family="Consolas,monospace">palace derive --apply</text>
+        <text x="986" y="318" fill="#6ee7b7" font-family="Consolas,monospace" text-anchor="end">4,790</text>
+        <text x="584" y="333" fill="#5b6b82">一条印象必须指回它来自哪几段情节</text>
+      </g>
+      <!-- 4 -->
+      <g>
+        <rect x="544" y="350" width="456" height="70" rx="9" fill="#0a1220" stroke="rgba(52,211,153,.28)"/>
+        <circle cx="566" cy="374" r="10" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.45)"/>
+        <text x="566" y="378" fill="#6ee7b7" font-size="8.5" font-family="Consolas,monospace" text-anchor="middle">4</text>
+        <text x="584" y="378" fill="#eef2f8" font-size="12" font-weight="600" font-family="Microsoft YaHei UI">收敛事实</text>
+        <text x="584" y="396" fill="#7c8ba1" font-family="Consolas,monospace">palace facts --apply</text>
+        <text x="986" y="396" fill="#6ee7b7" font-family="Consolas,monospace" text-anchor="end">1,381</text>
+        <text x="584" y="411" fill="#5b6b82">多条观察一致才成结论，矛盾的不合并</text>
+      </g>
+      <!-- 5 -->
+      <g>
+        <rect x="544" y="428" width="456" height="70" rx="9" fill="#0a1220" stroke="rgba(251,113,133,.30)"/>
+        <circle cx="566" cy="452" r="10" fill="rgba(251,113,133,.14)" stroke="rgba(251,113,133,.45)"/>
+        <text x="566" y="456" fill="#fda4af" font-size="8.5" font-family="Consolas,monospace" text-anchor="middle">5</text>
+        <text x="584" y="456" fill="#eef2f8" font-size="12" font-weight="600" font-family="Microsoft YaHei UI">去重 · 只标不删</text>
+        <text x="584" y="474" fill="#7c8ba1" font-family="Consolas,monospace">palace dedupe --apply --cards</text>
+        <text x="986" y="474" fill="#fda4af" font-family="Consolas,monospace" text-anchor="end">2,359</text>
+        <text x="584" y="489" fill="#5b6b82">旧卡 status=superseded + dup_of 指向新版</text>
+      </g>
+      <!-- 6 -->
+      <g>
+        <rect x="544" y="506" width="456" height="70" rx="9" fill="#0a1220" stroke="rgba(52,211,153,.28)"/>
+        <circle cx="566" cy="530" r="10" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.45)"/>
+        <text x="566" y="534" fill="#6ee7b7" font-size="8.5" font-family="Consolas,monospace" text-anchor="middle">6</text>
+        <text x="584" y="534" fill="#eef2f8" font-size="12" font-weight="600" font-family="Microsoft YaHei UI">关系 · 印象 → 结论</text>
+        <text x="584" y="552" fill="#7c8ba1" font-family="Consolas,monospace">palace relations --apply</text>
+        <text x="986" y="552" fill="#6ee7b7" font-family="Consolas,monospace" text-anchor="end">107</text>
+        <text x="584" y="567" fill="#5b6b82">对某个人的判断，落到 13 个人物节点上</text>
+      </g>
+      <!-- 7 -->
+      <g>
+        <rect x="544" y="584" width="456" height="70" rx="9" fill="#0a1220" stroke="rgba(52,211,153,.28)"/>
+        <circle cx="566" cy="608" r="10" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.45)"/>
+        <text x="566" y="612" fill="#6ee7b7" font-size="8.5" font-family="Consolas,monospace" text-anchor="middle">7</text>
+        <text x="584" y="612" fill="#eef2f8" font-size="12" font-weight="600" font-family="Microsoft YaHei UI">补向量</text>
+        <text x="584" y="630" fill="#7c8ba1" font-family="Consolas,monospace">palace embed --with-cards</text>
+        <text x="986" y="630" fill="#6ee7b7" font-family="Consolas,monospace" text-anchor="end">14,777</text>
+        <text x="584" y="645" fill="#5b6b82">卡片/观察/事实/情节/关系 各自一堆向量</text>
+      </g>
+      <!-- 8 -->
+      <g>
+        <rect x="544" y="662" width="456" height="70" rx="9" fill="#0a1220" stroke="rgba(52,211,153,.28)"/>
+        <circle cx="566" cy="686" r="10" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.45)"/>
+        <text x="566" y="690" fill="#6ee7b7" font-size="8.5" font-family="Consolas,monospace" text-anchor="middle">8</text>
+        <text x="584" y="690" fill="#eef2f8" font-size="12" font-weight="600" font-family="Microsoft YaHei UI">主题卡</text>
+        <text x="584" y="708" fill="#7c8ba1" font-family="Consolas,monospace">palace topics</text>
+        <text x="986" y="708" fill="#6ee7b7" font-family="Consolas,monospace" text-anchor="end">10</text>
+        <text x="584" y="723" fill="#5b6b82">按 data/topics.json 归纳脉络，固定 id 重写</text>
+      </g>
+      <!-- 9 -->
+      <g>
+        <rect x="544" y="740" width="456" height="70" rx="9" fill="#0a1220" stroke="rgba(52,211,153,.28)"/>
+        <circle cx="566" cy="764" r="10" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.45)"/>
+        <text x="566" y="768" fill="#6ee7b7" font-size="8.5" font-family="Consolas,monospace" text-anchor="middle">9</text>
+        <text x="584" y="768" fill="#eef2f8" font-size="12" font-weight="600" font-family="Microsoft YaHei UI">事项卡 · 一件事的现况</text>
+        <text x="584" y="786" fill="#7c8ba1" font-family="Consolas,monospace">palace matters-daily</text>
+        <text x="986" y="786" fill="#6ee7b7" font-family="Consolas,monospace" text-anchor="end">144</text>
+        <text x="584" y="801" fill="#5b6b82">相近事件聚成「一件事」，每天只改有变化的</text>
+      </g>
+      <!-- 10 -->
+      <g>
+        <rect x="544" y="818" width="456" height="70" rx="9" fill="#0a1220" stroke="rgba(52,211,153,.28)"/>
+        <circle cx="566" cy="842" r="10" fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.45)"/>
+        <text x="566" y="846" fill="#6ee7b7" font-size="8.5" font-family="Consolas,monospace" text-anchor="middle">10</text>
+        <text x="584" y="846" fill="#eef2f8" font-size="12" font-weight="600" font-family="Microsoft YaHei UI">人物图</text>
+        <text x="584" y="864" fill="#7c8ba1" font-family="Consolas,monospace">palace people --apply</text>
+        <text x="986" y="864" fill="#6ee7b7" font-family="Consolas,monospace" text-anchor="end">13 人</text>
+        <text x="584" y="879" fill="#5b6b82">人 ↔ 卡 / 观察 连边，29,000 条图边</text>
+      </g>
+    </g>
+
+    <!-- ================= 列 3：检索 ================= -->
+    <rect x="1048" y="26" width="426" height="960" rx="18" fill="url(#pC)" stroke="rgba(251,191,36,.28)"/>
+    <circle cx="1084" cy="64" r="14" fill="rgba(251,191,36,.15)" stroke="rgba(251,191,36,.55)"/>
+    <text x="1084" y="69" fill="#fcd34d" font-size="12" font-family="Consolas,monospace" text-anchor="middle">03</text>
+    <text x="1108" y="70" fill="#eef2f8" font-size="17" font-weight="700">检索：怎么被想起来</text>
+    <text x="1082" y="98" fill="#5b6b82" font-size="10.5">四路召回 → 候选内排序 → 带出处返回</text>
+
+    <g font-size="9">
+      <rect x="1072" y="116" width="378" height="150" rx="12" fill="#0a1220" stroke="rgba(251,191,36,.30)"/>
+      <text x="1090" y="142" fill="#fcd34d" font-size="11.5" font-weight="600">search_v3</text>
+      <text x="1090" y="160" fill="#7c8ba1" font-family="Consolas,monospace">palace search --q "…" --from 2026-11-01</text>
+      <g>
+        <rect x="1090" y="172" width="150" height="26" rx="6" fill="rgba(251,191,36,.08)" stroke="rgba(251,191,36,.25)"/>
+        <text x="1102" y="189" fill="#fcd34d">① FTS5 trigram</text>
+        <rect x="1248" y="172" width="120" height="26" rx="6" fill="rgba(251,191,36,.08)" stroke="rgba(251,191,36,.25)"/>
+        <text x="1260" y="189" fill="#fcd34d">② 语义向量</text>
+        <rect x="1090" y="204" width="150" height="26" rx="6" fill="rgba(251,191,36,.08)" stroke="rgba(251,191,36,.25)"/>
+        <text x="1102" y="221" fill="#fcd34d">③ 时间区间</text>
+        <rect x="1248" y="204" width="120" height="26" rx="6" fill="rgba(251,191,36,.08)" stroke="rgba(251,191,36,.25)"/>
+        <text x="1260" y="221" fill="#fcd34d">④ 人物</text>
+      </g>
+      <text x="1090" y="252" fill="#5b6b82">召回后在候选集内加权；候选够多才沿图边扩散</text>
+    </g>
+
+    <!-- 返回结构 -->
+    <g>
+      <rect x="1072" y="282" width="378" height="188" rx="12" fill="#0a1220" stroke="rgba(251,191,36,.22)"/>
+      <text x="1090" y="308" fill="#fcd34d" font-size="11" font-weight="600" font-family="Consolas,monospace">返回长这样</text>
+      <g font-family="Consolas,monospace" font-size="8.6" fill="#8b9aae">
+        <text x="1090" y="330">{</text>
+        <text x="1102" y="347">"kind": "event",</text>
+        <text x="1102" y="364">"title": "决定把发布推迟一周",</text>
+        <text x="1102" y="381">"quote": "那就下周再发吧……",</text>
+        <text x="1102" y="398">"raw_ref": [{"file":"11-20.md","turn":12}],</text>
+        <text x="1102" y="415">"score": 0.83, "via": "fts+semantic"</text>
+        <text x="1090" y="432">}</text>
+      </g>
+      <text x="1090" y="454" fill="#5b6b82" font-size="8.8">quote 是原话；raw_ref 指回第几轮——可以当场核对</text>
+    </g>
+
+    <!-- 三个工具 -->
+    <g font-family="Consolas,monospace" font-size="9">
+      <rect x="1072" y="486" width="378" height="132" rx="12" fill="#0a1220" stroke="rgba(34,211,238,.24)"/>
+      <text x="1090" y="512" fill="#67e8f9" font-size="11" font-weight="600">MCP · 三个只读工具</text>
+      <text x="1090" y="536" fill="#e2e8f0">memory_recall</text>
+      <text x="1210" y="536" fill="#5b6b82">检索（卡片/观察/事实/事项）</text>
+      <text x="1090" y="558" fill="#e2e8f0">memory_status</text>
+      <text x="1210" y="558" fill="#5b6b82">库规模与健康</text>
+      <text x="1090" y="580" fill="#e2e8f0">memory_person</text>
+      <text x="1210" y="580" fill="#5b6b82">对某个人的认识</text>
+      <text x="1090" y="604" fill="#5b6b82" font-size="8.6">MCP 不写库；写入只走 CLI，避免「记得」变成「改过」</text>
+    </g>
+
+    <!-- 合并重定向 -->
+    <g>
+      <rect x="1072" y="634" width="378" height="128" rx="12" fill="rgba(136,19,55,.16)" stroke="rgba(251,113,133,.28)"/>
+      <text x="1090" y="660" fill="#fecdd3" font-size="11" font-weight="600">被合并的卡，还能找到吗？</text>
+      <text x="1090" y="681" fill="#94a3b8" font-size="9">能。检索时沿 dup_of 链跳到现行版：</text>
+      <g font-family="Consolas,monospace" font-size="8.6" fill="#c9a3ad">
+        <text x="1090" y="702">old(cv_3f2) ─dup_of→ mid(cv_9a1)</text>
+        <text x="1090" y="720">             ─dup_of→ now(cv_c07)</text>
+      </g>
+      <text x="1090" y="742" fill="#8b6b74" font-size="8.6">环、悬空、断链都有体检：palace redirects</text>
+    </g>
+
+    <g>
+      <rect x="1072" y="774" width="378" height="112" rx="12" fill="rgba(11,18,32,.6)" stroke="rgba(148,163,184,.18)"/>
+      <text x="1090" y="800" fill="#e2e8f0" font-size="11" font-weight="600">为什么不用向量数据库？</text>
+      <text x="1090" y="821" fill="#94a3b8" font-size="9">记忆是「少量、强关系、要事务」的：合并、归档、重定向</text>
+      <text x="1090" y="839" fill="#94a3b8" font-size="9">都要和原文一致，SQLite 一个文件就够，还能整盘搬走。</text>
+      <text x="1090" y="861" fill="#7c8ba1" font-size="9" font-family="Consolas,monospace">FTS5 trigram + 向量 BLOB + 普通索引，三样同库</text>
+      <text x="1090" y="879" fill="#5b6b82" font-size="9">换机器：拷目录 + 跑一次 palace check。</text>
+    </g>
+
+    <!-- 底部一句话 -->
+    <g>
+      <rect x="26" y="902" width="1448" height="66" rx="12" fill="rgba(11,18,32,.72)" stroke="rgba(148,163,184,.16)"/>
+      <text x="50" y="942" fill="#cbd5e1" font-size="13">
+        可核对 = <tspan fill="#67e8f9">原料链</tspan> ＋ <tspan fill="#6ee7b7">带出处的卡</tspan> ＋ <tspan fill="#fcd34d">沿 dup_of 的现行版</tspan>
+      </text>
+      <text x="1456" y="942" fill="#3f4d61" font-size="10" font-family="Consolas,monospace" text-anchor="end">本地 SQLite · 无云数据库 · 无浏览器界面</text>
+    </g>
+  </svg>
+  </div>
+
+  <div class="nums">
+    <div class="n"><div class="v" style="color:#6ee7b7">5,288 / 1,790</div><div class="l">卡片 · 总数 / 现行</div><div class="d">其余 2,359 被合并、931 归档，都不删</div></div>
+    <div class="n"><div class="v" style="color:#c4b5fd">14,777</div><div class="l">向量 · 五类</div><div class="d">card 5826 / obs 4790 / ep 2984 / fact 1070 / rel 107</div></div>
+    <div class="n"><div class="v" style="color:#67e8f9">342</div><div class="l">原料文件</div><div class="d">SHA-256 链，palace verify 可校验</div></div>
+    <div class="n"><div class="v" style="color:#fcd34d">26 / 11</div><div class="l">表 / 迁移</div><div class="d">schema v11，SQLite WAL</div></div>
+  </div>
+
+  <div class="tech">
+    <span class="tag">给懂一点的人</span>
+    <span><b>写入</b> 只走 CLI</span>
+    <span><b>读取</b> MCP stdio 只读</span>
+    <span><b>合并</b> superseded + dup_of，检索沿链解析</span>
+    <span><b>降级</b> 无向量→关键词，无 key→只留原料，diag 里写清</span>
+    <span><b>外部</b> LLM + Embedding（可本地、无 key）</span>
+    <span><b>依赖</b> 标准库 + SQLite；numpy/jieba 可选</span>
+  </div>
+</div>
+</body>
+</html>

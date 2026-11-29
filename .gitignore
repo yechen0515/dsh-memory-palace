@@ -1,0 +1,37 @@
+# 数据：这个产品的全部逻辑就是往这里堆对话原文，绝不能进仓库
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db.bak-*
+*_key.txt
+relay_token.txt
+security.json
+first-run.txt
+web_sessions.json
+machine.json
+
+# 运行时产物
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.bak-*
+*.log
+dist/
+
+# 作者侧的开发脚本与封存件：不进仓库（身份信息就在里面）
+tools/
+sealed/
+REPORT.md
+
+# 环境
+.venv/
+venv/
+.env
+node_modules/
+
+# 构建中间产物
+build/
+*.egg-info/
+dist/

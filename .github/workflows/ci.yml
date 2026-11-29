@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: tests (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          python -m pip install pytest
+      - name: pytest
+        run: python -m pytest tests -q
+
+  smoke:
+    name: 空目录能建库 + MCP 能起（无 numpy、无 key）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 装（不装 numpy 等可选依赖）
+        run: python -m pip install .
+      - name: 从零建库
+        env:
+          PALACE_HOME: ${{ runner.temp }}/palace
+        run: |
+          python -m palace.cli setup
+          python -m palace.cli check
+      - name: MCP 握手
+        env:
+          PALACE_HOME: ${{ runner.temp }}/palace
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"ci","version":"0"}}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+            | timeout 60 python -m palace.mcp_server | tee /tmp/mcp.out
+          grep -q '"memory_recall"' /tmp/mcp.out
+          ! grep -q '^[^{]' /tmp/mcp.out
+
+  build:
+    name: 打包产物
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: build
+        run: |
+          python -m pip install build
+          python -m build --sdist --outdir dist
+          python -m pip wheel --no-deps -w dist .
+      - name: wheel 里必须有迁移
+        run: |
+          python - <<'PY'
+          import glob, zipfile
+          whl = glob.glob("dist/*.whl")[0]
+          names = zipfile.ZipFile(whl).namelist()
+          mig = [n for n in names if n.startswith("palace/migrations/") and n.endswith(".sql")]
+          print(whl, "migrations:", len(mig))
+          assert len(mig) >= 11, "wheel 里缺迁移文件"
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/*

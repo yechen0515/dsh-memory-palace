@@ -1,0 +1,68 @@
+{
+  "name": "dsh-memory-palace",
+  "version": "0.1.13",
+  "type": "module",
+  "main": "./plugin.js",
+  "exports": {
+    ".": "./plugin.js",
+    "./package.json": "./package.json"
+  },
+  "description": "给 AI 用的长期记忆：对话原文哈希链落盘，自动精炼成带出处的事件卡，三个本地 MCP 工具检索。装上即用，没有浏览器界面。",
+  "license": "MIT",
+  "author": "yechen0515",
+  "homepage": "https://github.com/yechen0515/dsh-memory-palace#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yechen0515/dsh-memory-palace.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yechen0515/dsh-memory-palace/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "memory",
+    "long-term-memory",
+    "mcp",
+    "sqlite"
+  ],
+  "files": [
+    "cordis.patch.yml",
+    "plugin.js",
+    "collect",
+    "palace",
+    "media",
+    "scripts",
+    "pyproject.toml",
+    "requirements.txt",
+    "README.md",
+    "CHANGELOG.md",
+    "RELEASE-NOTES-*.md",
+    "AGENTS.md",
+    "LICENSE",
+    "VERSION"
+  ],
+  "scripts": {
+    "test": "python -m pytest tests -q",
+    "build": "python scripts/build.py"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0",
+      "profiles": [
+        "desktop",
+        "web",
+        "headless"
+      ]
+    }
+  }
+}

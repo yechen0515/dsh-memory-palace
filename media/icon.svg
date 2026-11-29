@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Memory Palace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2030"/>
+      <stop offset="1" stop-color="#2b3350"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fd0ff"/>
+      <stop offset="1" stop-color="#6c8cff"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bg)"/>
+  <!-- 三层叠放的卡片：原料 → 卡片 → 检索 -->
+  <rect x="30" y="76" width="68" height="16" rx="4" fill="#39507a" opacity="0.75"/>
+  <rect x="26" y="60" width="76" height="16" rx="4" fill="#4a67a0" opacity="0.9"/>
+  <rect x="22" y="44" width="84" height="16" rx="4" fill="url(#card)"/>
+  <!-- 卡片的“出处”引线 -->
+  <path d="M64 44 L64 30" stroke="#9fd0ff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="25" r="5" fill="#e8f1ff"/>
+</svg>

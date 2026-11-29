@@ -1,0 +1,4 @@
+# 核心只依赖标准库（sqlite3 需要带 FTS5）。以下为可选增强：
+#   pip install -r requirements.txt
+numpy>=1.24   # 语义检索（向量矩阵运算）
+jieba>=0.42   # 中文分词（关键词路）

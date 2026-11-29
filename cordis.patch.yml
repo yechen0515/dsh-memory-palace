@@ -1,0 +1,16 @@
+# 记忆宫殿 · DSH bundle
+#
+# 装这一个包会挂两样东西（都不需要用户改配置）：
+#   1) plugin.js     → 注册 MCP，AI 获得 memory_recall / memory_status / memory_person
+#   2) collect/      → 采集：把每条对话写进 data/collector-outbox/*.jsonl（直写，不用中转站）
+#                      Python 侧 `palace inbox` 会在每天加工时把它们落成原料
+#
+# 路径不在这里写死：plugin.js 用 import.meta.url 算包目录，数据目录默认 $DSH_HOME/palace。
+- insert:
+    - id: palace-host
+      name: './plugin.js'
+    - id: palace-collect
+      name: './collect/index.js'
+      config:
+        # 直写：同机使用不需要中转站、不需要第二个常驻进程
+        direct: true

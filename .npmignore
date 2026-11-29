@@ -1,0 +1,16 @@
+# npm 打包时排除的东西（files 白名单管不到目录内部，只能靠这里）
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+data/
+*.db
+*.db-wal
+*.db-shm
+*_key.txt
+security.json
+relay_token.txt
+first-run.txt

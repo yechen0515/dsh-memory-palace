@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "palace-memory"
+version = "0.1.13"
+description = "Long-term memory for AI agents: hash-chained transcripts, source-linked event cards, local retrieval over MCP."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "dsh-memory-palace contributors" }]
+keywords = ["memory", "long-term-memory", "sqlite", "mcp", "dsh"]
+dependencies = []
+
+[project.optional-dependencies]
+# 鍙€夛細瑁呬笂鎵嶆湁璇箟妫€绱笌涓枃鍒嗚瘝锛涗笉瑁呭氨閫€鍖栨垚绾叧閿瘝/鍏ㄦ枃妫€绱?
+semantic = ["numpy>=1.24", "jieba>=0.42"]
+
+[project.scripts]
+palace = "palace.cli:main"
+
+[tool.setuptools]
+packages = ["palace"]
+
+[tool.setuptools.package-data]
+palace = ["migrations/*.sql"]
