@@ -35,6 +35,12 @@ def cmd_init(_args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_doctor(args: argparse.Namespace) -> int:
+    from . import doctor
+
+    return doctor.run(net=args.net)
+
+
 def cmd_check(_args: argparse.Namespace) -> int:
     if not config.DB.exists():
         print(f"数据库不存在：{config.DB}（先跑 init）")
@@ -1093,10 +1099,23 @@ def cmd_schedule_daily(args) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # 明确告诉低版本用户要做什么，而不是让他们看语法错误
+    if sys.version_info < (3, 10):
+        print(
+            f"记忆宫殿需要 Python 3.10 或更新版本，当前是 {sys.version.split()[0]}。\n"
+            "  Windows: https://www.python.org/downloads/windows/（安装时勾选 Add Python to PATH）\n"
+            "  macOS/Linux: 用 pyenv 或系统包管理器装 3.10+",
+            file=sys.stderr,
+        )
+        return 2
+
     ap = argparse.ArgumentParser(prog="palace", description="记忆宫殿")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("init", help="建库建表").set_defaults(fn=cmd_init)
+    p = sub.add_parser("doctor", help="环境体检：Python / SQLite / 目录 / key / 定时任务")
+    p.add_argument("--net", action="store_true", help="顺便测一下模型和向量服务能不能连上")
+    p.set_defaults(fn=cmd_doctor)
     p = sub.add_parser("setup", help="首次设置：建库 + 生口令 + 查 key")
     p.add_argument("--schedule", action="store_true", help="顺便注册每日定时任务")
     p.set_defaults(fn=cmd_setup)

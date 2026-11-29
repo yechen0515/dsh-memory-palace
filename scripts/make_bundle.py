@@ -51,6 +51,13 @@ set "VER="
 if exist "%TEMP%\mp_ver.txt" set /p VER=<"%TEMP%\mp_ver.txt"
 del "%TEMP%\mp_ver.txt" >nul 2>nul
 echo  [1/3] Python: "!PY!"  版本 !VER!
+rem 版本必须 >= 3.10，否则后面会报一堆看不懂的语法错误
+for /f "tokens=1,2 delims=." %%A in ("!VER!") do (
+  set "MAJ=%%A"
+  set "MIN=%%B"
+)
+if !MAJ! LSS 3 goto oldpy
+if !MAJ! EQU 3 if !MIN! LSS 10 goto oldpy
 
 if defined MEMORY_PALACE_DRYRUN (
   echo  [dry-run] 跳过 pip 安装与向导
@@ -79,16 +86,32 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo  [3/3] 打开安装向导...
+echo  [2.5/3] 环境体检...
 echo.
 echo  接下来在弹出的窗口里填三样：模型 key、向量方式、存放目录。
 echo.
-"!PY!" -m palace.cli quickstart --gui
+"!PY!" -m palace.cli doctor
+if errorlevel 1 (
+  echo.
+  echo  [!] 环境体检没通过，先处理上面标 X 的项。
+  pause
+  exit /b 1
+)
+echo  [3/3] 打开安装向导...
 if errorlevel 1 (
   echo.
   echo  窗口没打开？试试命令行版：
   echo      "!PY!" -m palace.cli quickstart
 )
+
+:oldpy
+echo.
+echo  [!] Python 版本太低（!VER!），需要 3.10 或更新版本。
+echo      去 https://www.python.org/downloads/windows/ 装最新版，
+echo      安装第一屏记得勾选 "Add Python to PATH"。
+start "" "https://www.python.org/downloads/windows/"
+pause
+exit /b 1
 
 :done
 echo.

@@ -29,7 +29,7 @@ from palace.search_v3 import search as search_cards  # noqa: E402
 _RERANK_CACHE: dict = {}
 
 SERVER_NAME = "palace"
-SERVER_VERSION = "0.1.13"
+SERVER_VERSION = "0.1.14"
 
 # MCP 协议会把这段注入到模型的系统提示里——它比工具描述更靠前，是"什么时候该用"的地方。
 INSTRUCTIONS = (
