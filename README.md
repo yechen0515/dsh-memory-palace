@@ -1,7 +1,6 @@
 # 记忆宫殿
 
-*本项目由本人用自然语言指导 DeepSeek 完成，我没有编程基础。*
-*这也是它想证明的一件事：不会写代码的人，也能做出能用的东西。*
+*本项目由本人用自然语言指导 DeepSeek 完成，本人无任何编程能力，全程由DeepSeek实现。*
 
 <p align="center">
   <img src="media/wizard.png" width="620" alt="安装向导">
