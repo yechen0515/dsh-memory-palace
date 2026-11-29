@@ -20,6 +20,8 @@ def tmp(tmp_path, monkeypatch):
     from palace import config
 
     monkeypatch.setattr(config, "HOME", home, raising=False)
+    # 测试用的是隔离目录，对本进程来说它就是"显式指定的家"
+    monkeypatch.setattr(config, "HOME_EXPLICIT", True, raising=False)
     monkeypatch.setattr(config, "DATA", home / "data", raising=False)
     monkeypatch.setattr(config, "DB", home / "data" / "default.db", raising=False)
     monkeypatch.setattr(config, "RAW_ROOT", home / "data" / "raw", raising=False)

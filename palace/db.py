@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sqlite3
 import sys
 import time
@@ -31,7 +32,10 @@ def connect(
         uri = f"file:{db_path.as_posix()}?mode=ro"
         con = sqlite3.connect(uri, uri=True, timeout=timeout or config.SQLITE_TIMEOUT_S)
     else:
-        if not db_path.exists() and not create and not config.HOME_EXPLICIT:
+        # 运行时判断：环境变量可能在 import 之后才被设置（测试的隔离目录、包装脚本），
+        # 只看 import 时算出来的 HOME_EXPLICIT 会误杀。
+        explicit = bool(os.environ.get("PALACE_HOME")) or config.HOME_EXPLICIT
+        if not db_path.exists() and not create and not explicit:
             raise FileNotFoundError(
                 f"数据库不存在，且没有设置 PALACE_HOME：{db_path}\n"
                 "  要么显式设置 PALACE_HOME 指向你的数据目录，"
